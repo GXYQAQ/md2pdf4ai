@@ -115,17 +115,21 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
   // Parse markdown with marked (GFM enables tables, task lists, strikethrough, etc.)
   var html = marked.parse(mdText, { gfm: true, breaks: false });
 
-  // Render protected math with KaTeX
+  // Render protected math with KaTeX (SVG output for clean PDF text layer)
   html = html.replace(/\x00MATHBLOCK(\d+)\x00/g, function(_, i) {
     try {
-      return katex.renderToString(mathBlocks[i], { displayMode: true, throwOnError: false, output: 'htmlAndMathml' });
+      var el = document.createElement('span');
+      katex.render(mathBlocks[i], el, { displayMode: true, output: 'svg', throwOnError: false });
+      return el.innerHTML;
     } catch(e) {
       return '<div class="math-error">' + mathBlocks[i] + '</div>';
     }
   });
   html = html.replace(/\x00MATHINLINE(\d+)\x00/g, function(_, i) {
     try {
-      return katex.renderToString(inlineMath[i], { displayMode: false, throwOnError: false, output: 'htmlAndMathml' });
+      var el = document.createElement('span');
+      katex.render(inlineMath[i], el, { displayMode: false, output: 'svg', throwOnError: false });
+      return el.innerHTML;
     } catch(e) {
       return '<span class="math-error">' + inlineMath[i] + '</span>';
     }
