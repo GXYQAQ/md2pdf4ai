@@ -102,21 +102,21 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
   var mathBlocks = [];
   mdText = mdText.replace(/\$\$([\s\S]*?)\$\$/g, function(_, expr) {
     mathBlocks.push(expr.trim());
-    return '\x00MATHBLOCK' + (mathBlocks.length - 1) + '\x00';
+    return '@@MATHB' + (mathBlocks.length - 1) + '@@';
   });
 
   // Protect inline math $...$
   var inlineMath = [];
   mdText = mdText.replace(/\$([^$]+?)\$/g, function(_, expr) {
     inlineMath.push(expr);
-    return '\x00MATHINLINE' + (inlineMath.length - 1) + '\x00';
+    return '@@MATHI' + (inlineMath.length - 1) + '@@';
   });
 
   // Parse markdown with marked (GFM enables tables, task lists, strikethrough, etc.)
   var html = marked.parse(mdText, { gfm: true, breaks: false });
 
   // Render protected math with KaTeX (SVG output for clean PDF text layer)
-  html = html.replace(/\x00MATHBLOCK(\d+)\x00/g, function(_, i) {
+  html = html.replace(/@@MATHB(\d+)@@/g, function(_, i) {
     try {
       var el = document.createElement('span');
       katex.render(mathBlocks[i], el, { displayMode: true, output: 'svg', throwOnError: false });
@@ -125,7 +125,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       return '<div class="math-error">' + mathBlocks[i] + '</div>';
     }
   });
-  html = html.replace(/\x00MATHINLINE(\d+)\x00/g, function(_, i) {
+  html = html.replace(/@@MATHI(\d+)@@/g, function(_, i) {
     try {
       var el = document.createElement('span');
       katex.render(inlineMath[i], el, { displayMode: false, output: 'svg', throwOnError: false });
