@@ -1,5 +1,7 @@
 import os
+import shutil
 import subprocess
+import sys
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 KATEX_CSS = os.path.join(_SCRIPT_DIR, 'node_modules', 'katex', 'dist', 'katex.min.css')
@@ -13,11 +15,37 @@ def find_edge():
     global EDGE_CACHE
     if EDGE_CACHE:
         return EDGE_CACHE
-    candidates = [
-        os.environ.get('ProgramFiles(x86)', '') + r'\Microsoft\Edge\Application\msedge.exe',
-        os.environ.get('ProgramFiles', '') + r'\Microsoft\Edge\Application\msedge.exe',
-        os.environ.get('LOCALAPPDATA', '') + r'\Microsoft\Edge\Application\msedge.exe',
-    ]
+
+    # 1. Try PATH (cross-platform: msedge, edge, chrome, chromium)
+    for name in ['msedge', 'microsoft-edge', 'edge', 'google-chrome', 'chrome', 'chromium', 'chromium-browser']:
+        path = shutil.which(name)
+        if path:
+            EDGE_CACHE = path
+            return path
+
+    # 2. Platform-specific fallback paths
+    if sys.platform == 'win32':
+        candidates = [
+            os.environ.get('ProgramFiles(x86)', '') + r'\Microsoft\Edge\Application\msedge.exe',
+            os.environ.get('ProgramFiles', '') + r'\Microsoft\Edge\Application\msedge.exe',
+            os.environ.get('LOCALAPPDATA', '') + r'\Microsoft\Edge\Application\msedge.exe',
+        ]
+    elif sys.platform == 'darwin':
+        candidates = [
+            '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+            '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+            '/Applications/Chromium.app/Contents/MacOS/Chromium',
+        ]
+    else:  # linux
+        candidates = [
+            '/usr/bin/microsoft-edge',
+            '/usr/bin/microsoft-edge-stable',
+            '/usr/bin/google-chrome',
+            '/usr/bin/google-chrome-stable',
+            '/usr/bin/chromium',
+            '/usr/bin/chromium-browser',
+        ]
+
     for p in candidates:
         if os.path.exists(p):
             EDGE_CACHE = p
@@ -156,7 +184,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 def html_to_pdf(html_path, pdf_path):
     edge = find_edge()
     if not edge:
-        raise RuntimeError('Microsoft Edge not found')
+        raise RuntimeError('Chromium-based browser not found (install Edge/Chrome)')
 
     url = 'file:///' + os.path.abspath(html_path).replace('\\', '/')
     result = subprocess.run(
