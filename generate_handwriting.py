@@ -118,14 +118,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
   // Render protected math with KaTeX
   html = html.replace(/\x00MATHBLOCK(\d+)\x00/g, function(_, i) {
     try {
-      return katex.renderToString(mathBlocks[i], { displayMode: true, throwOnError: false });
+      return katex.renderToString(mathBlocks[i], { displayMode: true, throwOnError: false, output: 'htmlAndMathml' });
     } catch(e) {
       return '<div class="math-error">' + mathBlocks[i] + '</div>';
     }
   });
   html = html.replace(/\x00MATHINLINE(\d+)\x00/g, function(_, i) {
     try {
-      return katex.renderToString(inlineMath[i], { displayMode: false, throwOnError: false });
+      return katex.renderToString(inlineMath[i], { displayMode: false, throwOnError: false, output: 'htmlAndMathml' });
     } catch(e) {
       return '<span class="math-error">' + inlineMath[i] + '</span>';
     }
