@@ -52,7 +52,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
   h2 { font-size: 15pt; margin: 12pt 0 6pt 0; font-weight: bold; }
   h3 { font-size: 13pt; margin: 10pt 0 5pt 0; font-weight: bold; }
   h4, h5, h6 { font-size: 12pt; margin: 8pt 0 4pt 0; font-weight: bold; }
-  p { font-size: 11.5pt; margin: 0 0 5pt 0; text-indent: 2em; }
+  p { font-size: 11.5pt; margin: 0 0 5pt 0; text-indent: 0; }
   ul, ol { margin: 4pt 0; padding-left: 2em; }
   li { margin: 2pt 0; font-size: 11.5pt; }
   blockquote {
