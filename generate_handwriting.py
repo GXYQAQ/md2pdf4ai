@@ -28,21 +28,29 @@ def esc_html(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 
-def strip_bold(text):
-    return re.sub(r'\*\*(.+?)\*\*', r'\1', text)
+def process_text(text):
+    """Convert **bold** to <strong> and HTML-escape the rest"""
+    parts = re.split(r'(\*\*.+?\*\*)', text)
+    result = []
+    for part in parts:
+        if part.startswith('**') and part.endswith('**'):
+            result.append(f'<strong>{esc_html(part[2:-2])}</strong>')
+        else:
+            result.append(esc_html(part))
+    return ''.join(result)
 
 
 def wrap_inline_formulas(text):
     parts = re.split(r'(\$[^$]+?\$)', text)
     if len(parts) == 1:
-        return esc_html(strip_bold(text))
+        return process_text(text)
     result = ''
     for seg in parts:
         if seg.startswith('$') and seg.endswith('$'):
             inner = seg[1:-1]
             result += f'<span class="inline-formula">$${inner}$$</span>'
         else:
-            result += esc_html(strip_bold(seg))
+            result += process_text(seg)
     return result
 
 
@@ -86,11 +94,11 @@ def md_to_html(md_text):
                 parts.append(f'<div class="formula">$${inner}$$</div>')
 
         elif line.startswith('# '):
-            parts.append(f'<h1>{esc_html(strip_bold(line[2:]))}</h1>')
+            parts.append(f'<h1>{process_text(line[2:])}</h1>')
         elif line.startswith('## '):
-            parts.append(f'<h2>{esc_html(strip_bold(line[3:]))}</h2>')
+            parts.append(f'<h2>{process_text(line[3:])}</h2>')
         elif line.startswith('### '):
-            parts.append(f'<h3>{esc_html(strip_bold(line[4:]))}</h3>')
+            parts.append(f'<h3>{process_text(line[4:])}</h3>')
         elif line.strip() in ('---', '***'):
             parts.append('<hr>')
 
