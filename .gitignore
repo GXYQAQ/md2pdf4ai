@@ -52,3 +52,7 @@ build/
 # 编辑器临时文件
 *~
 *.tmp
+
+# 参考网页（MeTool 在线编辑器备份）
+在线 Markdown 编辑器（实时预览）.md 文件打开 _ MeTool.html
+在线 Markdown 编辑器（实时预览）.md 文件打开 _ MeTool_files/
