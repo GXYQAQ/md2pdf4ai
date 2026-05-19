@@ -48,5 +48,6 @@ Requires a Chromium-based browser (Edge/Chrome/Chromium). Python stdlib only —
 |------|---------|
 | `generate_handwriting.py` | Main entry point |
 | `package.json` | Node.js dependencies |
+| `CLAUDE.md` | AI skill description (this file) |
+| `README.md` | Brief project intro |
 | `.trae/skills/handwriting-pdf/SKILL.md` | Trae IDE skill definition |
-| `README.md` | This file |
