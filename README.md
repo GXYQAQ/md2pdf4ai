@@ -13,6 +13,22 @@ md_to_handwritten_pdf('input.md', 'output.pdf')
 
 依赖 `katex` + `marked`（npm），Python 标准库足矣，零第三方 Python 依赖。
 
+## 实现过程
+
+```
+Markdown 文件
+  │  Python: 读取 .md 文件，嵌入 HTML 模板（含 marked.js + katex.js）
+  ▼
+HTML 页面
+  │  Edge headless 加载 HTML
+  │  ① marked.js 解析 Markdown 为 HTML（GFM 标准）
+  │  ② KaTeX 渲染 $$...$$ 和 $...$ 公式
+  │  ③ 公式先被占位符保护，避免 marked 误处理，
+  │    完成解析后再由 KaTeX 渲染还原
+  ▼
+PDF 输出
+```
+
 ~~支持 Windows / macOS / Linux（正在实现）。~~
 
 ## 已知问题
