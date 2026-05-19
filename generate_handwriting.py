@@ -40,7 +40,7 @@ def wrap_inline_formulas(text):
     for seg in parts:
         if seg.startswith('$') and seg.endswith('$'):
             inner = seg[1:-1]
-            result += f'<span class="inline-formula">$${esc_html(inner)}$$</span>'
+            result += f'<span class="inline-formula">$${inner}$$</span>'
         else:
             result += esc_html(strip_bold(seg))
     return result
@@ -70,7 +70,7 @@ def md_to_html(md_text):
             formula = line.strip()
             if formula.endswith('$$') and formula.count('$$') >= 2:
                 inner = formula[2:-2].strip()
-                parts.append(f'<div class="formula">$${esc_html(inner)}$$</div>')
+                parts.append(f'<div class="formula">$${inner}$$</div>')
                 i += 1
             else:
                 flines = [line]
@@ -83,7 +83,7 @@ def md_to_html(md_text):
                     i += 1
                 formula = '\n'.join(flines).strip()
                 inner = formula[2:-2].strip()
-                parts.append(f'<div class="formula">$${esc_html(inner)}$$</div>')
+                parts.append(f'<div class="formula">$${inner}$$</div>')
 
         elif line.startswith('# '):
             parts.append(f'<h1>{esc_html(strip_bold(line[2:]))}</h1>')
