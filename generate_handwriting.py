@@ -46,8 +46,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     color: #08081a;
     line-height: 1.7;
     padding: 0 20px;
-    max-width: 160mm;
-    margin: 0 auto;
+    max-width: 100%;
   }
   h1 { font-size: 18pt; margin: 0 0 8pt 0; font-weight: bold; }
   h2 { font-size: 15pt; margin: 12pt 0 6pt 0; font-weight: bold; }
@@ -72,7 +71,9 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     margin: 6pt 0;
     font-size: 9pt;
     line-height: 1.4;
-    overflow-x: auto;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
   code { font-family: 'Courier New', monospace; }
   pre code { background: none; border: none; padding: 0; }
