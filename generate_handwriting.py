@@ -5,7 +5,7 @@ _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 KATEX_CSS = os.path.join(_SCRIPT_DIR, 'node_modules', 'katex', 'dist', 'katex.min.css')
 KATEX_JS = os.path.join(_SCRIPT_DIR, 'node_modules', 'katex', 'dist', 'katex.min.js')
 MARKED_JS = os.path.join(_SCRIPT_DIR, 'node_modules', 'marked', 'lib', 'marked.umd.js')
-LOCAL_FONT = r'C:\Windows\Fonts\STXINGKA.TTF'
+LOCAL_FONT = None
 EDGE_CACHE = None
 
 
