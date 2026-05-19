@@ -5,6 +5,7 @@ _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 KATEX_CSS = os.path.join(_SCRIPT_DIR, 'node_modules', 'katex', 'dist', 'katex.min.css')
 KATEX_JS = os.path.join(_SCRIPT_DIR, 'node_modules', 'katex', 'dist', 'katex.min.js')
 MARKED_JS = os.path.join(_SCRIPT_DIR, 'node_modules', 'marked', 'lib', 'marked.umd.js')
+LOCAL_FONT = r'C:\Windows\Fonts\STXINGKA.TTF'
 EDGE_CACHE = None
 
 
@@ -24,25 +25,40 @@ def find_edge():
     return None
 
 
-def generate_html(md_text):
+def generate_html(md_text, font_path=None):
     css_path = KATEX_CSS.replace('\\', '/')
     js_path = KATEX_JS.replace('\\', '/')
     marked_path = MARKED_JS.replace('\\', '/')
 
     safe_md = md_text.replace('</script>', '<\\/script>')
 
+    font_css = ''
+    font_family = "'KaiTi', 'STKaiti', serif"
+    if font_path:
+        font_abs = os.path.abspath(font_path).replace('\\', '/')
+        base = os.path.splitext(os.path.basename(font_path))[0]
+        font_css = f'''
+  @font-face {{
+    font-family: '{base}';
+    src: url('file:///{font_abs}') format('truetype');
+  }}'''
+        font_family = f"'{base}', 'KaiTi', 'STKaiti', serif"
+
     return HTML_TEMPLATE.replace('{{KATEX_CSS}}', css_path) \
                         .replace('{{KATEX_JS}}', js_path) \
                         .replace('{{MARKED_JS}}', marked_path) \
-                        .replace('{{MD_CONTENT}}', safe_md)
+                        .replace('{{MD_CONTENT}}', safe_md) \
+                        .replace('{{FONT_CSS}}', font_css) \
+                        .replace('{{FONT_FAMILY}}', font_family)
 
 
 HTML_TEMPLATE = r'''<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
   @page { size: A4; margin: 30mm 25mm 25mm 25mm; }
+  {{FONT_CSS}}
   body {
-    font-family: 'KaiTi', 'STKaiti', serif;
+    font-family: {{FONT_FAMILY}};
     color: #08081a;
     line-height: 1.7;
     padding: 0 20px;
@@ -153,11 +169,11 @@ def html_to_pdf(html_path, pdf_path):
     return pdf_path
 
 
-def md_to_handwritten_pdf(md_path, output_path):
+def md_to_handwritten_pdf(md_path, output_path, font_path=LOCAL_FONT):
     with open(md_path, 'r', encoding='utf-8') as f:
         md = f.read()
 
-    html = generate_html(md)
+    html = generate_html(md, font_path)
     html_path = os.path.join(_SCRIPT_DIR, '_temp_gen.html')
     with open(html_path, 'w', encoding='utf-8') as f:
         f.write(html)
